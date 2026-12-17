@@ -41,7 +41,12 @@ def navigate(env, agent_id, target_id, max_steps):
     for step in range(1, max_steps + 1):
         env.step({
             "action": key,
-            "action_args": {key: np.array([index], dtype=np.float32)},
+            "action_args": {
+                key: np.array([index], dtype=np.float32),
+                # RearrangeTask treats missing stop votes as all([]) == True.
+                "agent_0_rearrange_stop": [0.0],
+                "agent_1_rearrange_stop": [0.0],
+            },
         })
         current = position(robot)
         length += distance(previous, current)
